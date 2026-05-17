@@ -5,7 +5,7 @@ import (
 	"os"
 )
 
-func commandExit(args []string) error {
+func commandExit(player *mainCharacter, args []string) error {
 	fmt.Println("Exiting Text Adventure...")
 	os.Exit(0)
 	return nil

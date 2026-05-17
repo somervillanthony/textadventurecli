@@ -10,10 +10,10 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(args []string) error
+	callback    func(player *mainCharacter, args []string) error
 }
 
-func startRepl() {
+func startRepl(player *mainCharacter) {
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("Player > ")
@@ -30,7 +30,7 @@ func startRepl() {
 		if ok != true {
 			fmt.Println("Unknown command")
 		} else {
-			err := value.callback(arguments)
+			err := value.callback(player, arguments)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -54,6 +54,11 @@ func getCommands() map[string]cliCommand {
 			name:        "help",
 			description: "Displays a list of all commands and their descriptions",
 			callback:    commandHelp,
+		},
+		"status": {
+			name:        "status",
+			description: "Displays the player's information",
+			callback:    commandStatus,
 		},
 	}
 }
