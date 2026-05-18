@@ -60,5 +60,10 @@ func getCommands() map[string]cliCommand {
 			description: "Displays the player's information",
 			callback:    commandStatus,
 		},
+		"explore": {
+			name:        "explore",
+			description: "On its own it shows the locations you can explore with a second word it will try to explore in that location",
+			callback:    commandExplore,
+		},
 	}
 }
