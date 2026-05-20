@@ -22,6 +22,11 @@ func startRepl(player *mainCharacter) {
 		inputString := scanner.Text()
 		words := cleanInput(inputString)
 
+		if len(words) == 0 {
+			fmt.Println("Type `help` if you need help")
+			continue
+		}
+
 		commands := getCommands()
 		command := words[0]
 		arguments := words[1:]

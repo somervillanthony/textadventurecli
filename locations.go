@@ -9,7 +9,7 @@ func getLocations() map[string]locations {
 	return map[string]locations{
 		"plains": {
 			name:       "plains",
-			encounters: nil,
+			encounters: []monster{newMonster("rabid dog", 1), newMonster("wolf", 2)},
 		},
 		"forest": {
 			name:       "forest",

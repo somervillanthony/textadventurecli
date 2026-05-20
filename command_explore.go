@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
 )
 
 func commandExplore(player *mainCharacter, args []string) error {
@@ -10,15 +11,19 @@ func commandExplore(player *mainCharacter, args []string) error {
 		fmt.Println("Explorable Locations:")
 		for _, value := range locations {
 			fmt.Printf("  - %s\n", value.name)
+			for _, monster := range value.encounters {
+				fmt.Printf("    - %s: Level %d\n", monster.name, monster.level)
+			}
 		}
 		return nil
 	}
 
 	location, ok := locations[args[0]]
 	if ok != true {
-		return fmt.Errorf("No encounter found in location\n")
+		return fmt.Errorf("No encounters found in location\n")
 	}
-	fmt.Println(location)
+
+	fmt.Println(location.encounters[rand.Intn(len(location.encounters))])
 
 	return nil
 }
