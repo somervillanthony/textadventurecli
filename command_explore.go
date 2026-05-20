@@ -19,7 +19,7 @@ func commandExplore(player *mainCharacter, args []string) error {
 	}
 
 	location, ok := locations[args[0]]
-	if ok != true {
+	if ok != true || len(location.encounters) == 0 {
 		return fmt.Errorf("No encounters found in location\n")
 	}
 
